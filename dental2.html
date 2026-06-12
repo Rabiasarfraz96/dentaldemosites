@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightSmile Dental Care | Your Smile, Our Passion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { color: #333; line-height: 1.6; background-color: #fcfcfc; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; }
+        
+        :root {
+            --primary: #0056b3;
+            --accent: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+        }
+
+        /* Header & Nav */
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .top-bar { background: var(--primary); color: white; padding: 0.5rem 0; font-size: 0.9rem; }
+        .top-bar-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; padding: 0 2rem; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .btn-primary { background: var(--primary); color: white; padding: 0.7rem 1.5rem; border-radius: 5px; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; display: inline-block; }
+        .btn-primary:hover { background: #004494; transform: translateY(-2px); }
+        .btn-accent { background: var(--accent); color: white; padding: 0.7rem 1.5rem; border-radius: 5px; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; display: inline-block; }
+        .btn-accent:hover { background: #138496; transform: translateY(-2px); }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(0, 86, 179, 0.85), rgba(23, 162, 184, 0.85)), url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; color: white; text-align: center; padding: 10rem 2rem; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; animation: fadeInUp 1s; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; animation: fadeInUp 1s 0.2s both; }
+        .hero-buttons { animation: fadeInUp 1s 0.4s both; }
+        .hero-buttons .btn-primary, .hero-buttons .btn-light { margin: 0 0.5rem; }
+        .btn-light { background: white; color: var(--primary); padding: 0.8rem 2rem; border-radius: 5px; font-weight: bold; display: inline-block; transition: all 0.3s; }
+        .btn-light:hover { background: var(--light); transform: translateY(-2px); }
+
+        /* Section Styles */
+        .section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .section-title p { color: #666; font-size: 1.1rem; }
+        .section-light { background-color: var(--light); }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card { background: white; padding: 2.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; transition: all 0.3s; border-bottom: 4px solid transparent; }
+        .service-card:hover { transform: translateY(-10px); border-bottom-color: var(--accent); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .service-icon { font-size: 3rem; margin-bottom: 1rem; color: var(--accent); }
+        .service-card h3 { margin-bottom: 1rem; color: var(--dark); font-size: 1.4rem; }
+        .service-card p { color: #666; margin-bottom: 1rem; }
+        .service-card ul { text-align: left; list-style: none; margin-top: 1rem; }
+        .service-card ul li { padding: 0.3rem 0; color: #555; }
+        .service-card ul li i { color: var(--success); margin-right: 0.5rem; }
+
+        /* About Section */
+        .about-content { display: flex; flex-wrap: wrap; align-items: center; gap: 4rem; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .about-text p { margin-bottom: 1rem; color: #555; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .stat-item { text-align: center; padding: 1rem; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .stat-item h3 { font-size: 2rem; color: var(--accent); margin-bottom: 0.3rem; }
+        .stat-item p { color: #666; font-size: 0.9rem; }
+
+        /* Team Section */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .team-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .team-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .team-image { height: 300px; overflow: hidden; }
+        .team-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .team-card:hover .team-image img { transform: scale(1.05); }
+        .team-info { padding: 1.5rem; text-align: center; }
+        .team-info h3 { color: var(--primary); margin-bottom: 0.3rem; font-size: 1.3rem; }
+        .team-info .role { color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; }
+        .team-info p { color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
+        .team-social { display: flex; justify-content: center; gap: 1rem; }
+        .team-social a { color: var(--primary); font-size: 1.2rem; transition: color 0.3s; }
+        .team-social a:hover { color: var(--accent); }
+
+        /* Before/After Slider */
+        .results-container { position: relative; max-width: 800px; margin: 0 auto; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .results-slider { display: flex; transition: transform 0.5s ease; }
+        .result-slide { min-width: 100%; position: relative; }
+        .result-slide img { width: 100%; height: 500px; object-fit: cover; }
+        .result-label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: white; padding: 0.8rem 2rem; border-radius: 30px; font-weight: bold; }
+        .slider-controls { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+        .slider-btn { background: var(--primary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: all 0.3s; }
+        .slider-btn:hover { background: var(--accent); }
+        .slider-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd; cursor: pointer; transition: all 0.3s; }
+        .dot.active { background: var(--primary); }
+
+        /* Testimonials/Reviews */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .review-card { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); position: relative; }
+        .review-card::before { content: '"'; font-size: 5rem; color: var(--accent); opacity: 0.2; position: absolute; top: 10px; left: 20px; }
+        .review-header { display: flex; align-items: center; margin-bottom: 1rem; }
+        .review-avatar { width: 60px; height: 60px; border-radius: 50%; overflow: hidden; margin-right: 1rem; }
+        .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .review-info h4 { color: var(--primary); margin-bottom: 0.2rem; }
+        .review-stars { color: #ffc107; }
+        .review-text { color: #555; font-style: italic; margin-bottom: 1rem; }
+        .review-source { color: #999; font-size: 0.85rem; }
+        .review-source i { color: var(--success); margin-right: 0.3rem; }
+
+        /* Blog Section */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .blog-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .blog-image { height: 220px; overflow: hidden; }
+        .blog-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .blog-card:hover .blog-image img { transform: scale(1.05); }
+        .blog-content { padding: 1.5rem; }
+        .blog-meta { color: #999; font-size: 0.85rem; margin-bottom: 0.8rem; }
+        .blog-meta i { margin-right: 0.5rem; color: var(--accent); }
+        .blog-content h3 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.3rem; }
+        .blog-content p { color: #666; margin-bottom: 1rem; }
+        .read-more { color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; }
+        .read-more i { margin-left: 0.5rem; transition: transform 0.3s; }
+        .read-more:hover i { transform: translateX(5px); }
+
+        /* CTA Section */
+        .cta-section { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; text-align: center; padding: 5rem 2rem; }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-section .btn-light { background: white; color: var(--primary); padding: 1rem 2.5rem; font-size: 1.1rem; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 4rem 2rem 1rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-section h3 { color: var(--accent); margin-bottom: 1.5rem; font-size: 1.3rem; }
+        .footer-section p, .footer-section a { color: #aaa; margin-bottom: 0.8rem; display: block; transition: color 0.3s; }
+        .footer-section a:hover { color: white; }
+        .footer-section i { margin-right: 0.8rem; color: var(--accent); width: 20px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.8rem; }
+        .footer-section ul li a { color: #aaa; }
+        .footer-section ul li a:hover { color: white; padding-left: 5px; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .social-links a:hover { background: var(--accent); transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid #444; padding-top: 2rem; text-align: center; color: #777; }
+        .footer-bottom a { color: var(--accent); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar-content { flex-direction: column; text-align: center; gap: 0.5rem; }
+            .nav-container { flex-direction: column; gap: 1rem; }
+            nav ul { gap: 1rem; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .stats { grid-template-columns: 1fr; }
+            .result-slide img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span><i class="fas fa-phone"></i> Emergency? Call us: (555) 123-4567</span>
+            <span><i class="fas fa-clock"></i> Mon-Fri: 8AM - 6PM | Sat: 9AM - 2PM</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-tooth"></i> Bright<span>Smile</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Welcome to BrightSmile Dental Care</h1>
+        <p>Transforming smiles and changing lives with compassionate, cutting-edge dental care. Your journey to a healthier, brighter smile starts here.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary"><i class="fas fa-calendar-plus"></i> Schedule Appointment</a>
+            <a href="#services" class="btn-light"><i class="fas fa-play-circle"></i> Our Services</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-title">
+            <h2>Our Comprehensive Dental Services</h2>
+            <p>From routine checkups to complete smile makeovers, we offer a full range of dental services</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-teeth"></i></div>
+                <h3>General Dentistry</h3>
+                <p>Preventive care and routine treatments to maintain your oral health</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Regular Checkups & Cleanings</li>
+                    <li><i class="fas fa-check"></i> Dental Fillings</li>
+                    <li><i class="fas fa-check"></i> Root Canal Therapy</li>
+                    <li><i class="fas fa-check"></i> Dental Crowns & Bridges</li>
+                    <li><i class="fas fa-check"></i> Gum Disease Treatment</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-magic"></i></div>
+                <h3>Cosmetic Dentistry</h3>
+                <p>Enhance your smile's appearance with our aesthetic treatments</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Professional Teeth Whitening</li>
+                    <li><i class="fas fa-check"></i> Porcelain Veneers</li>
+                    <li><i class="fas fa-check"></i> Dental Bonding</li>
+                    <li><i class="fas fa-check"></i> Smile Makeovers</li>
+                    <li><i class="fas fa-check"></i> Gum Contouring</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-teeth-open"></i></div>
+                <h3>Orthodontics</h3>
+                <p>Straighten your teeth with modern orthodontic solutions</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Invisalign Clear Aligners</li>
+                    <li><i class="fas fa-check"></i> Traditional Braces</li>
+                    <li><i class="fas fa-check"></i> Ceramic Braces</li>
+                    <li><i class="fas fa-check"></i> Retainers</li>
+                    <li><i class="fas fa-check"></i> Early Intervention for Kids</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-child"></i></div>
+                <h3>Pediatric Dentistry</h3>
+                <p>Gentle, fun dental care designed specifically for children</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> First Dental Visits</li>
+                    <li><i class="fas fa-check"></i> Preventive Care</li>
+                    <li><i class="fas fa-check"></i> Dental Sealants</li>
+                    <li><i class="fas fa-check"></i> Fluoride Treatments</li>
+                    <li><i class="fas fa-check"></i> Habit Counseling</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-procedures"></i></div>
+                <h3>Dental Implants</h3>
+                <p>Permanent, natural-looking solutions for missing teeth</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Single Tooth Implants</li>
+                    <li><i class="fas fa-check"></i> Implant-Supported Bridges</li>
+                    <li><i class="fas fa-check"></i> Full Mouth Reconstruction</li>
+                    <li><i class="fas fa-check"></i> Bone Grafting</li>
+                    <li><i class="fas fa-check"></i> Same-Day Implants</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-ambulance"></i></div>
+                <h3>Emergency Dentistry</h3>
+                <p>Immediate care for urgent dental problems and pain relief</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Same-Day Appointments</li>
+                    <li><i class="fas fa-check"></i> Toothache Relief</li>
+                    <li><i class="fas fa-check"></i> Broken/Chipped Teeth</li>
+                    <li><i class="fas fa-check"></i> Knocked-Out Teeth</li>
+                    <li><i class="fas fa-check"></i> Dental Abscess Treatment</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-light" id="about">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Modern Dental Clinic">
+            </div>
+            <div class="about-text">
+                <h2>Why Choose BrightSmile Dental Care?</h2>
+                <p>For over 15 years, BrightSmile Dental Care has been dedicated to providing exceptional dental care in a comfortable, state-of-the-art facility. We believe that everyone deserves a healthy, beautiful smile, and we're committed to making dental visits a positive experience.</p>
+                <p>Our team combines expertise with compassion, using the latest technology and techniques to deliver personalized treatment plans tailored to your unique needs. Whether you're visiting us for a routine cleaning or a complete smile transformation, you'll receive the highest quality care in a relaxing environment.</p>
+                <p>We accept most major insurance plans and offer flexible financing options to make quality dental care accessible to all our patients.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+                <br>
+                <a href="#contact" class="btn-primary">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section" id="team">
+        <div class="section-title">
+            <h2>Meet Our Expert Team</h2>
+            <p>Our skilled professionals are dedicated to your oral health and comfort</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Sarah Johnson">
+                </div>
+                <div class="team-info">
+                    <h3>Dr. Sarah Johnson</h3>
+                    <div class="role">Lead Dentist & Founder</div>
+                    <p>DDS, Harvard School of Dental Medicine. 20+ years experience in cosmetic and general dentistry.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="Dr. Michael Chen">
+                </div>
+                <div class="team-info">
+                    <h3>Dr. Michael Chen</h3>
+                    <div class="role">Orthodontic Specialist</div>
+                    <p>DDS, MS Orthodontics. Certified Invisalign provider specializing in adult and pediatric orthodontics.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dr. Emily Rodriguez">
+                </div>
+                <div class="team-info">
+                    <h3>Dr. Emily Rodriguez</h3>
+                    <div class="role">Pediatric Dentist</div>
+                    <p>DDS, Pediatric Dentistry. Making dental visits fun and stress-free for children of all ages.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="Jessica Martinez">
+                </div>
+                <div class="team-info">
+                    <h3>Jessica Martinez</h3>
+                    <div class="role">Dental Hygienist</div>
+                    <p>RDH, 10 years experience. Passionate about preventive care and patient education.</p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Results Section -->
+    <section class="section section-light" id="results">
+        <div class="section-title">
+            <h2>Real Results, Real Smiles</h2>
+            <p>See the transformations we've achieved for our patients</p>
+        </div>
+        <div class="results-container">
+            <div class="results-slider" id="resultsSlider">
+                <div class="result-slide">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="Teeth Whitening Results">
+                    <div class="result-label">Professional Teeth Whitening - Before & After</div>
+                </div>
+                <div class="result-slide">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80" alt="Veneers Results">
+                    <div class="result-label">Porcelain Veneers Transformation</div>
+                </div>
+                <div class="result-slide">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1200&q=80" alt="Invisalign Results">
+                    <div class="result-label">Invisalign Treatment - 12 Months</div>
+                </div>
+                <div class="result-slide">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1200&q=80" alt="Dental Implants Results">
+                    <div class="result-label">Full Mouth Reconstruction with Implants</div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i> Previous</button>
+            <button class="slider-btn" onclick="changeSlide(1)">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- Testimonials/Reviews Section -->
+    <section class="section" id="reviews">
+        <div class="section-title">
+            <h2>What Our Patients Say</h2>
+            <p>Real reviews from real patients</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>Jennifer Thompson</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"I've always been terrified of the dentist, but Dr. Johnson and her team made me feel so comfortable. My teeth whitening results exceeded my expectations! I finally have the confidence to smile in photos."</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 2 weeks ago
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>Robert Martinez</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Best dental experience I've ever had! The office is modern and clean, the staff is friendly, and they explained every step of my implant procedure. Highly recommend BrightSmile!"</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 1 month ago
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>Amanda Foster</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"My kids actually look forward to their dental visits now! Dr. Rodriguez is amazing with children. The office has a play area and the staff gives out fun stickers. Five stars!"</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 3 weeks ago
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>David Kim</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Had a dental emergency on Saturday and they fit me in right away. The pain relief was immediate and the treatment was professional. Thank you for the excellent emergency care!"</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 2 months ago
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/91.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>Lisa Anderson</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"My Invisalign treatment with Dr. Chen was smooth and efficient. The results are incredible - my smile is completely transformed! The team made the whole process easy and comfortable."</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 1 week ago
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Patient">
+                    </div>
+                    <div class="review-info">
+                        <h4>James Wilson</h4>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="review-text">"Professional, caring, and affordable. They worked with my insurance and offered a payment plan for my crowns. The quality of work is outstanding. I won't go anywhere else!"</p>
+                <div class="review-source">
+                    <i class="fab fa-google"></i> Google Review • 3 months ago
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section section-light" id="blog">
+        <div class="section-title">
+            <h2>Dental Health Blog</h2>
+            <p>Tips, news, and insights from our dental experts</p>
+        </div>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=600&q=80" alt="Teeth Whitening">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> June 5, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 5 min read
+                    </div>
+                    <h3>10 Tips for a Brighter Smile at Home</h3>
+                    <p>Discover professional tips and tricks to maintain your teeth whitening results and keep your smile sparkling between dental visits...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Dental Implants">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> May 28, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 7 min read
+                    </div>
+                    <h3>Dental Implants vs. Bridges: Which is Right for You?</h3>
+                    <p>Comparing the pros and cons of dental implants and bridges to help you make an informed decision about replacing missing teeth...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80" alt="Invisalign">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> May 20, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 6 min read
+                    </div>
+                    <h3>Invisalign for Adults: What to Expect</h3>
+                    <p>Everything you need to know about getting Invisalign as an adult, from treatment duration to maintenance and results...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Children Dentistry">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> May 15, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 4 min read
+                    </div>
+                    <h3>When Should Your Child First Visit the Dentist?</h3>
+                    <p>Learn about the ideal timing for your child's first dental visit and how to prepare them for a positive experience...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80" alt="Gum Health">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> May 8, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 5 min read
+                    </div>
+                    <h3>The Link Between Gum Disease and Overall Health</h3>
+                    <p>Understanding how your oral health affects your entire body and why treating gum disease is crucial for your wellbeing...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="Dental Technology">
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <i class="fas fa-calendar"></i> May 1, 2026 &nbsp;|&nbsp; <i class="fas fa-clock"></i> 6 min read
+                    </div>
+                    <h3>Latest Dental Technology at BrightSmile</h3>
+                    <p>Explore the cutting-edge technology we use to provide faster, more comfortable, and more effective dental treatments...</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="btn-primary">View All Blog Posts</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Smile?</h2>
+        <p>Schedule your appointment today and take the first step towards the healthy, beautiful smile you deserve.</p>
+        <a href="#contact" class="btn-light"><i class="fas fa-phone"></i> Call (555) 123-4567</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-title">
+            <h2>Book Your Appointment</h2>
+            <p>We're here to help you achieve your best smile</p>
+        </div>
+        <div class="contact-container" style="display: flex; flex-wrap: wrap; gap: 3rem;">
+            <div class="contact-info" style="flex: 1; min-width: 300px;">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;"><i class="fas fa-info-circle"></i> Contact Information</h3>
+                <p style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 0.8rem;"></i> 123 Healthy Smile Blvd, Suite 100<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Metropolis, ST 12345</p>
+                <p style="margin-bottom: 1rem;"><i class="fas fa-phone" style="color: var(--accent); margin-right: 0.8rem;"></i> (555) 123-4567</p>
+                <p style="margin-bottom: 1rem;"><i class="fas fa-fax" style="color: var(--accent); margin-right: 0.8rem;"></i> (555) 123-4568</p>
+                <p style="margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: var(--accent); margin-right: 0.8rem;"></i> hello@brightsmiledemo.com</p>
+                <br>
+                <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem;"><i class="fas fa-clock"></i> Office Hours</h3>
+                <p><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+                <p><strong>Saturday:</strong> 9:00 AM - 2:00 PM</p>
+                <p><strong>Sunday:</strong> Closed</p>
+                <br>
+                <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem;"><i class="fas fa-credit-card"></i> Insurance & Payment</h3>
+                <p>We accept most major insurance plans including Delta Dental, Cigna, MetLife, Aetna, and United Healthcare. We also offer flexible financing options through CareCredit.</p>
+            </div>
+            <div class="contact-form" style="flex: 1; min-width: 300px;">
+                <form onsubmit="event.preventDefault(); alert('Thank you for your appointment request! This is a demo. In a real site, this would send your information to the clinic.');">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">First Name *</label>
+                            <input type="text" placeholder="John" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Last Name *</label>
+                            <input type="text" placeholder="Doe" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email *</label>
+                            <input type="email" placeholder="john@example.com" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Phone *</label>
+                            <input type="tel" placeholder="(555) 000-0000" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Service Needed *</label>
+                        <select required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <option value="">Select a service...</option>
+                            <option>General Checkup & Cleaning</option>
+                            <option>Teeth Whitening</option>
+                            <option>Veneers</option>
+                            <option>Invisalign/Orthodontics</option>
+                            <option>Dental Implants</option>
+                            <option>Root Canal</option>
+                            <option>Dental Crown/Bridge</option>
+                            <option>Emergency Care</option>
+                            <option>Pediatric Dentistry</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Preferred Date</label>
+                            <input type="date" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Preferred Time</label>
+                            <select style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                                <option>Morning (8AM - 12PM)</option>
+                                <option>Afternoon (12PM - 4PM)</option>
+                                <option>Evening (4PM - 6PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Additional Notes</label>
+                        <textarea placeholder="Tell us about your dental concerns, insurance information, or any special requests..." style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; height: 100px; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;"><i class="fas fa-paper-plane"></i> Request Appointment</button>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: #666; text-align: center;">* Required fields. We'll contact you within 24 hours to confirm your appointment.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-tooth"></i> BrightSmile Dental</h3>
+                <p>Providing exceptional dental care with a gentle touch. Your smile is our passion, and your comfort is our priority.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#team">Meet the Team</a></li>
+                    <li><a href="#results">Before & After</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">General Dentistry</a></li>
+                    <li><a href="#">Cosmetic Dentistry</a></li>
+                    <li><a href="#">Orthodontics</a></li>
+                    <li><a href="#">Dental Implants</a></li>
+                    <li><a href="#">Pediatric Dentistry</a></li>
+                    <li><a href="#">Emergency Care</a></li>
+                    <li><a href="#">Teeth Whitening</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Healthy Smile Blvd<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Metropolis, ST 12345</p>
+                <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> hello@brightsmiledemo.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 8AM - 6PM<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sat: 9AM - 2PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BrightSmile Dental Care. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Accessibility</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for healthy smiles</p>
+        </div>
+    </footer>
+
+    <script>
+        // Before/After Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.result-slide');
+        const totalSlides = slides.length;
+        const slider = document.getElementById('resultsSlider');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        // Auto-advance slider
+        setInterval(() => changeSlide(1), 5000);
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
